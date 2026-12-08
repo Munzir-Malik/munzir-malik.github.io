@@ -11,6 +11,29 @@ export default function Lightbox({ items, index, onClose, onNavigate }) {
   const closeRef = useRef(null);
   const item = index != null ? items[index] : null;
   const [zoomed, setZoomed] = useState(false);
+  const touchStartRef = useRef(null);
+
+  const SWIPE_THRESHOLD = 40;
+
+  const onTouchStart = (e) => {
+    if (zoomed) return;
+    const touch = e.touches[0];
+    touchStartRef.current = { x: touch.clientX, y: touch.clientY };
+  };
+
+  const onTouchEnd = (e) => {
+    const start = touchStartRef.current;
+    touchStartRef.current = null;
+    if (!start || zoomed || items.length <= 1) return;
+
+    const touch = e.changedTouches[0];
+    const dx = touch.clientX - start.x;
+    const dy = touch.clientY - start.y;
+    if (Math.abs(dx) < SWIPE_THRESHOLD || Math.abs(dx) < Math.abs(dy)) return;
+
+    if (dx < 0) onNavigate((index + 1) % items.length);
+    else onNavigate((index - 1 + items.length) % items.length);
+  };
 
   useEffect(() => {
     if (item == null) return undefined;
@@ -75,6 +98,8 @@ export default function Lightbox({ items, index, onClose, onNavigate }) {
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.97, opacity: 0 }}
             transition={{ duration: 0.18 }}
+            onTouchStart={onTouchStart}
+            onTouchEnd={onTouchEnd}
           >
             <div className={`lightbox-media ${zoomed ? 'zoomed' : ''}`}>
               <button
