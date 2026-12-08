@@ -1,7 +1,18 @@
 // src/components/Skills.jsx
+import { SiCplusplus, SiHtml5, SiCss, SiMarkdown } from 'react-icons/si';
+import { FaMicrosoft } from 'react-icons/fa6';
+import { DiPhotoshop } from 'react-icons/di';
 import { useI18n } from '../i18n/store.js';
 import { SKILLS } from '../data/skills.js';
-import SkillBar from './SkillBar.jsx';
+
+const SKILL_ICONS = {
+  cpp: SiCplusplus,
+  html: SiHtml5,
+  css: SiCss,
+  'ms-office': FaMicrosoft,
+  markdown: SiMarkdown,
+  photoshop: DiPhotoshop,
+};
 
 export default function Skills() {
   const { t } = useI18n();
@@ -14,10 +25,16 @@ export default function Skills() {
           <p>{t('skills.desc')}</p>
         </div>
 
-        <div className="skills-bars">
-          {SKILLS.map((skill) => (
-            <SkillBar key={skill.id} skill={skill} />
-          ))}
+        <div className="skills-list">
+          {SKILLS.map((skill) => {
+            const Icon = SKILL_ICONS[skill.id];
+            return (
+              <div key={skill.id} className="skill-card">
+                <Icon size={18} className="skill-card-icon" aria-hidden="true" />
+                <span dir="ltr">{skill.name}</span>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>
