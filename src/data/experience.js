@@ -5,8 +5,8 @@ export const EXPERIENCE = [
     id: 'learn-for-sudan',
     url: 'https://www.facebook.com/Learn4Sudan/',
     i18n: {
-      en: { organization: 'Learn for Sudan Organization', role: 'Graphic Design Team Member', period: '2024 – Present' },
-      ar: { organization: 'منظمة Learn for Sudan', role: 'عضو فريق التصميم الجرافيكي', period: '2024 – حتى الآن' },
+      en: { organization: 'Learn for Sudan Organization', role: 'Graphic Design Team Member', period: 'December 2024 – Present' },
+      ar: { organization: 'منظمة Learn for Sudan', role: 'عضو فريق التصميم الجرافيكي', period: 'ديسمبر 2024 – حتى الآن' },
     },
   },
   {
